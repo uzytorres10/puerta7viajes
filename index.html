@@ -30,6 +30,13 @@
       --color-border: #D2E0E8;
       --color-shadow-deep: rgba(7, 56, 77, 0.28);
       --color-shadow-soft: rgba(11, 79, 108, 0.10);
+      --color-on-primary-wash: rgba(248, 250, 252, 0.05);
+      --color-on-primary-line-subtle: rgba(248, 250, 252, 0.18);
+      --color-on-primary-line: rgba(248, 250, 252, 0.22);
+      --color-on-primary-rule: rgba(248, 250, 252, 0.24);
+      --color-on-primary-dashed: rgba(248, 250, 252, 0.26);
+      --color-on-primary-frame: rgba(248, 250, 252, 0.36);
+      --color-on-primary-seam: rgba(248, 250, 252, 0.42);
 
       --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
       --radius-sm: 8px;
@@ -155,7 +162,7 @@
     .btn-ghost-light {
       background-color: transparent;
       color: var(--color-text-on-primary);
-      border-color: rgba(248, 250, 252, 0.42);
+      border-color: var(--color-on-primary-seam);
     }
 
     .btn-ghost-light:hover {
@@ -292,8 +299,8 @@
     }
 
     .departure-ledger {
-      border-top: 1px solid rgba(248, 250, 252, 0.24);
-      border-bottom: 1px solid rgba(248, 250, 252, 0.24);
+      border-top: 1px solid var(--color-on-primary-rule);
+      border-bottom: 1px solid var(--color-on-primary-rule);
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -304,7 +311,7 @@
 
     .ledger-cell + .ledger-cell {
       padding-left: 1rem;
-      border-left: 1px solid rgba(248, 250, 252, 0.18);
+      border-left: 1px solid var(--color-on-primary-line-subtle);
     }
 
     .ledger-key {
@@ -324,7 +331,7 @@
     /* Tarjeta de embarque visual (Placeholder local) */
     .gate-frame {
       background-color: var(--color-primary-deep);
-      border: 1px solid rgba(248, 250, 252, 0.22);
+      border: 1px solid var(--color-on-primary-line);
       border-radius: var(--radius-md);
       overflow: hidden;
       box-shadow: 0 20px 44px var(--color-shadow-deep);
@@ -336,8 +343,8 @@
 
     .photo-placeholder {
       border-radius: var(--radius-sm);
-      border: 2px dashed rgba(248, 250, 252, 0.36);
-      background-color: rgba(248, 250, 252, 0.05);
+      border: 2px dashed var(--color-on-primary-frame);
+      background-color: var(--color-on-primary-wash);
       color: var(--color-text-on-primary);
       display: flex;
       flex-direction: column;
@@ -383,7 +390,7 @@
     }
 
     .gate-stub {
-      border-top: 2px dashed rgba(248, 250, 252, 0.26);
+      border-top: 2px dashed var(--color-on-primary-dashed);
       padding: 0.9rem 1.15rem;
       display: flex;
       align-items: center;
@@ -552,7 +559,7 @@
       background-color: var(--color-primary);
       color: var(--color-text-on-primary);
       padding: 2.35rem 2rem;
-      border-left: 2px dashed rgba(248, 250, 252, 0.42);
+      border-left: 2px dashed var(--color-on-primary-seam);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -744,7 +751,7 @@
 
     .contact-dl {
       margin: 0 0 2rem;
-      border-top: 1px solid rgba(248, 250, 252, 0.22);
+      border-top: 1px solid var(--color-on-primary-line);
     }
 
     .contact-dl-row {
@@ -752,7 +759,7 @@
       grid-template-columns: 11rem minmax(0, 1fr);
       gap: 1rem;
       padding-block: 1rem;
-      border-bottom: 1px solid rgba(248, 250, 252, 0.22);
+      border-bottom: 1px solid var(--color-on-primary-line);
     }
 
     .contact-dl dt {
@@ -824,7 +831,7 @@
 
       .ticket-stub {
         border-left: 0;
-        border-top: 2px dashed rgba(248, 250, 252, 0.42);
+        border-top: 2px dashed var(--color-on-primary-seam);
       }
 
       .ticket-stub::before {
@@ -865,7 +872,7 @@
       .ledger-cell + .ledger-cell {
         padding-left: 0;
         border-left: 0;
-        border-top: 1px solid rgba(248, 250, 252, 0.18);
+        border-top: 1px solid var(--color-on-primary-line-subtle);
       }
 
       .service-row {

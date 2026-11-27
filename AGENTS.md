@@ -52,7 +52,6 @@ Este archivo contiene el contexto del negocio y las reglas técnicas y de Git qu
 
 ## 4. Reglas de Git
 
-- **Solo versiones locales:** Todos los cambios se guardan únicamente en commits locales.
-- **Nunca hacer `push`:** Está prohibido ejecutar `git push` o enviar el repositorio a un servidor remoto.
+- **Repositorio remoto autorizado:** Se permite conectar este proyecto y hacer `git push` al repositorio `https://github.com/uzytorres10/puerta7viajes.git` (`origin`).
 - **Nunca borrar el historial:** No usar comandos que reescriban o eliminen el historial (por ejemplo: `git reset --hard`, `git rebase`, `git commit --amend`, ni eliminar `.git`).
 - **Preguntar antes de regresar una versión:** Antes de revertir o restaurar archivos o commits a una versión anterior (`git restore`, `git checkout`, `git revert`, etc.), siempre preguntar y esperar confirmación del usuario.

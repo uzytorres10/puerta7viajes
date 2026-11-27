@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>puerta7viajes — Viajes nacionales, vuelos, hospedajes y asesoría de visa</title>
+  <meta name="description" content="puerta7viajes: viajes nacionales, compra de vuelos y hospedajes, ayuda de traslado y asesorías con el trámite de visa. Atención cercana y cotización personalizada.">
+  <style>
+    :root {
+      /* Paleta Azul Horizonte */
+      --color-primary: #0B4F6C;
+      --color-primary-deep: #07384D;
+      --color-primary-soft: #E8F2F6;
+      --color-primary-border: #C5DCE6;
+      --color-accent: #F59E0B;
+      --color-accent-hover: #D97706;
+      --color-accent-soft: #FEF3C7;
+      --color-bg: #F8FAFC;
+      --color-surface: #FFFFFF;
+      --color-surface-alt: #EFF5F8;
+      --color-text: #0F172A;
+      --color-text-muted: #38495A;
+      --color-text-on-primary: #F8FAFC;
+      --color-text-on-primary-muted: #CBE0EA;
+      --color-border: #D7E2EA;
+      --color-shadow: rgba(11, 79, 108, 0.12);
+      --color-shadow-strong: rgba(7, 56, 77, 0.22);
+
+      /* Tipografía y ritmo */
+      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --container-max: 1140px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--color-primary) var(--color-bg);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--color-text);
+      background-color: var(--color-bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background-color: var(--color-accent);
+      color: var(--color-text);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 3px;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 0.22em;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      color: var(--color-text);
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -100%;
+      z-index: 100;
+      padding: 0.65rem 1rem;
+      background-color: var(--color-accent);
+      color: var(--color-text);
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--container-max));
+      margin-inline: auto;
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.35rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.2;
+      text-decoration: none;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: background-color 180ms ease-out, color 180ms ease-out, border-color 180ms ease-out, transform 180ms ease-out;
+    }
+
+    .btn-primary {
+      background-color: var(--color-accent);
+      color: var(--color-text);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary-light {
+      background-color: transparent;
+      color: var(--color-text-on-primary);
+      border-color: var(--color-text-on-primary-muted);
+    }
+
+    .btn-secondary-light:hover {
+      background-color: var(--color-primary-deep);
+      border-color: var(--color-text-on-primary);
+    }
+
+    .btn-outline {
+      background-color: var(--color-surface);
+      color: var(--color-primary);
+      border-color: var(--color-primary);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--color-primary);
+      color: var(--color-text-on-primary);
+    }
+
+    /* Barra superior */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding-block: 0.85rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .logo-placeholder {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-sm);
+      border: 1.5px dashed var(--color-primary);
+      background-color: var(--color-primary-soft);
+      color: var(--color-primary);
+      display: grid;
+      place-items: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: center;
+      line-height: 1.1;
+      padding: 0.25rem;
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--color-primary);
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      transition: color 150ms ease-out;
+    }
+
+    .nav-links a:hover {
+      color: var(--color-primary);
+    }
+
+    .header-cta {
+      padding: 0.62rem 1rem;
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero {
+      background-color: var(--color-primary);
+      color: var(--color-text-on-primary);
+      padding-block: 3.5rem 3.25rem;
+      border-bottom: 4px solid var(--color-accent);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      color: var(--color-text-on-primary);
+      font-size: clamp(2.15rem, 4.1vw, 3.35rem);
+      font-weight: 800;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-lead {
+      color: var(--color-text-on-primary-muted);
+      font-size: clamp(1.05rem, 1.4vw, 1.18rem);
+      max-width: 56ch;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid rgba(248, 250, 252, 0.22);
+    }
+
+    .hero-fact-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--color-text-on-primary-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .hero-fact-value {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--color-text-on-primary);
+    }
+
+    /* Recuadros visuales (Placeholders sin imágenes externas) */
+    .media-frame {
+      background-color: var(--color-primary-deep);
+      border: 1px solid rgba(248, 250, 252, 0.22);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      box-shadow: 0 18px 36px var(--color-shadow-strong);
+    }
+
+    .media-placeholder {
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-sm);
+      border: 2px dashed rgba(248, 250, 252, 0.4);
+      background-color: rgba(248, 250, 252, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--color-text-on-primary);
+    }
+
+    .media-placeholder--light {
+      aspect-ratio: 16 / 10;
+      border-color: var(--color-primary-border);
+      background-color: var(--color-primary-soft);
+      color: var(--color-primary);
+    }
+
+    .media-placeholder-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      max-width: 28ch;
+    }
+
+    .media-placeholder-note {
+      font-size: 0.82rem;
+      opacity: 0.85;
+      max-width: 32ch;
+    }
+
+    .media-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+      font-size: 0.85rem;
+      color: var(--color-text-on-primary-muted);
+    }
+
+    .media-tag {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-accent);
+      color: var(--color-text);
+      font-weight: 700;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    /* Secciones generales */
+    .section {
+      padding-block: 4.25rem;
+    }
+
+    .section--alt {
+      background-color: var(--color-surface-alt);
+      border-block: 1px solid var(--color-border);
+    }
+
+    .section-header {
+      margin-bottom: 2.25rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header p {
+      color: var(--color-text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Servicios: estructura asimétrica */
+    .services-layout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-feature {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .service-feature h3 {
+      font-size: 1.28rem;
+      font-weight: 700;
+    }
+
+    .service-feature p {
+      color: var(--color-text-muted);
+      font-size: 0.97rem;
+    }
+
+    .service-meta {
+      margin-top: auto;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .services-secondary {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-compact {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .service-compact--highlight {
+      background-color: var(--color-primary-soft);
+      border-color: var(--color-primary-border);
+    }
+
+    .icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-primary);
+      color: var(--color-text-on-primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .icon-badge--accent {
+      background-color: var(--color-accent);
+      color: var(--color-text);
+    }
+
+    .service-compact h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    .service-compact p {
+      color: var(--color-text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .price-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-primary-border);
+      color: var(--color-primary);
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    /* Bloque dedicado a Visa y Precios */
+    .visa-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 2rem;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      align-items: stretch;
+    }
+
+    .visa-copy h2 {
+      font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+    }
+
+    .visa-copy p {
+      color: var(--color-text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .check-list li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.65rem;
+      align-items: start;
+      font-size: 0.96rem;
+      color: var(--color-text);
+    }
+
+    .check-list svg {
+      color: var(--color-primary);
+      margin-top: 0.2rem;
+    }
+
+    .visa-ticket {
+      background-color: var(--color-primary);
+      color: var(--color-text-on-primary);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .visa-ticket-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-text-on-primary-muted);
+    }
+
+    .visa-price {
+      font-size: clamp(2.4rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1;
+      color: var(--color-text-on-primary);
+      margin-block: 0.45rem;
+    }
+
+    .visa-ticket p {
+      font-size: 0.94rem;
+      color: var(--color-text-on-primary-muted);
+    }
+
+    /* A quién atendemos + Galería */
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .audience-item {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+    }
+
+    .audience-item h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .audience-item p {
+      font-size: 0.94rem;
+      color: var(--color-text-muted);
+    }
+
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .gallery-box {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    /* Preguntas frecuentes en HTML puro */
+    .faq-list {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .faq-item {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+    }
+
+    .faq-item summary {
+      padding: 1rem 1.25rem;
+      font-weight: 700;
+      color: var(--color-text);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      line-height: 1;
+      color: var(--color-primary);
+      font-weight: 700;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-item p {
+      padding: 0 1.25rem 1.1rem;
+      color: var(--color-text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Contacto y horarios */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .contact-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .contact-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.9rem;
+      align-items: start;
+    }
+
+    .contact-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-value {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    .contact-value a {
+      color: var(--color-primary);
+      font-weight: 700;
+    }
+
+    .hours-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.97rem;
+      color: var(--color-text);
+    }
+
+    .contact-actions {
+      margin-top: auto;
+      padding-top: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .location-panel {
+      background-color: var(--color-primary);
+      color: var(--color-text-on-primary);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .location-panel .media-placeholder {
+      aspect-ratio: 16 / 10;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--color-primary-deep);
+      color: var(--color-text-on-primary-muted);
+      padding-block: 2rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-brand {
+      color: var(--color-text-on-primary);
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    /* Responsivo */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .services-layout,
+      .services-secondary,
+      .visa-panel,
+      .audience-grid,
+      .gallery-strip,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-facts {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding-block: 2.5rem 2.25rem;
+      }
+
+      .section {
+        padding-block: 3rem;
+      }
+
+      .header-inner {
+        gap: 0.75rem;
+      }
+
+      .brand-name {
+        font-size: 1.1rem;
+      }
+
+      .header-cta {
+        padding: 0.55rem 0.85rem;
+        font-size: 0.85rem;
+      }
+
+      .hero-actions .btn,
+      .contact-actions .btn {
+        width: 100%;
+      }
+
+      .visa-panel,
+      .contact-card {
+        padding: 1.35rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .btn {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Inicio puerta7viajes">
+        <span class="logo-placeholder" aria-label="Espacio reservado para logo local">Logo</span>
+        <span class="brand-name">puerta7viajes</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#visa">Trámite de visa</a></li>
+          <li><a href="#para-quien">Para quién</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <a class="btn btn-primary header-cta tabular" href="tel:4442976387">Llamar 444 297 6387</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Tu próximo viaje empieza con alguien que te acompañe en cada paso</h1>
+          <p class="hero-lead">
+            En puerta7viajes planeamos contigo viajes nacionales, compra de vuelos y hospedajes, traslados y asesorías para tu trámite de visa. Atención cercana, clara y hecha a la medida de tu destino.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary tabular" href="tel:4442976387">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              Cotizar por teléfono: 444 297 6387
+            </a>
+            <a class="btn btn-secondary-light" href="#contacto">Ver dirección y horarios</a>
+          </div>
+
+          <div class="hero-facts">
+            <div>
+              <span class="hero-fact-label">Cotización de viajes</span>
+              <span class="hero-fact-value">Personalizada por destino</span>
+            </div>
+            <div>
+              <span class="hero-fact-label">Asesoría de visa</span>
+              <span class="hero-fact-value tabular">Costo fijo $1,000</span>
+            </div>
+            <div>
+              <span class="hero-fact-label">Atención directa</span>
+              <span class="hero-fact-value tabular">Lun–Vie 10–18 · Sáb–Dom 11–15</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="media-frame" aria-label="Imagen principal de puerta7viajes">
+          <div class="media-placeholder">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <circle cx="8.5" cy="9.5" r="1.5"/>
+              <path d="M21 16l-5-5-4 4-2-2-7 7"/>
+            </svg>
+            <span class="media-placeholder-title">Recuadro para imagen principal de puerta7viajes</span>
+            <span class="media-placeholder-note">Archivo local pendiente de integrar (sin imágenes externas)</span>
+          </div>
+          <div class="media-caption">
+            <span>Familias, grupos de amigos y empresas</span>
+            <span class="media-tag">Atención personalizada</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="servicios" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Todo lo que necesitas para viajar con tranquilidad</h2>
+          <p>
+            No trabajamos con paquetes rígidos ni precios inventados: escuchamos a dónde vas, cuántas personas viajan y cotizamos cada opción de forma clara según tu destino.
+          </p>
+        </div>
+
+        <div class="services-layout">
+          <article class="service-feature">
+            <div class="media-placeholder media-placeholder--light">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 17l6-6 4 4 8-8"/>
+                <path d="M14 7h7v7"/>
+              </svg>
+              <span class="media-placeholder-title">Foto local pendiente: Viajes nacionales</span>
+              <span class="media-placeholder-note">Recuadro reservado para fotografía propia</span>
+            </div>
+            <h3>Viajes nacionales</h3>
+            <p>
+              Planeamos escapadas de fin de semana, vacaciones completas o viajes en grupo dentro del país, cuidando tiempos, conexiones y el tipo de experiencia que buscas.
+            </p>
+            <div class="service-meta">
+              <span>Cotización personalizada según destino</span>
+              <a href="tel:4442976387">Consultar</a>
+            </div>
+          </article>
+
+          <article class="service-feature">
+            <div class="media-placeholder media-placeholder--light">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+              </svg>
+              <span class="media-placeholder-title">Foto local pendiente: Vuelos y hospedajes</span>
+              <span class="media-placeholder-note">Recuadro reservado para fotografía propia</span>
+            </div>
+            <h3>Compra de vuelos y hospedajes</h3>
+            <p>
+              Buscamos y gestionamos tus boletos de avión y reservaciones de hotel en un mismo lugar, para que horarios de llegada, equipaje y ubicación del hospedaje coincidan sin sorpresas.
+            </p>
+            <div class="service-meta">
+              <span>Tarifas variables según fechas y ruta</span>
+              <a href="tel:4442976387">Cotizar vuelo u hotel</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="services-secondary">
+          <article class="service-compact">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3"/>
+                <rect x="9" y="11" width="14" height="10" rx="2"/>
+                <circle cx="12" cy="21" r="1"/>
+                <circle cx="20" cy="21" r="1"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Ayuda de traslado</h3>
+              <p>
+                Coordinamos tus traslados entre aeropuerto, hotel y puntos clave de tu itinerario para que llegues directo y sin contratiempos.
+              </p>
+              <span class="price-pill">Cotización según ruta</span>
+            </div>
+          </article>
+
+          <article class="service-compact service-compact--highlight">
+            <div class="icon-badge icon-badge--accent" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <path d="M7 8h10"/>
+                <path d="M7 12h6"/>
+                <path d="M7 16h4"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Asesorías con el trámite de visa</h3>
+              <p>
+                Te orientamos de forma cercana y ordenada en cada paso de tu solicitud para que avances con claridad y seguridad.
+              </p>
+              <span class="price-pill tabular">Tarifa fija: $1,000</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="visa" class="section section--alt">
+      <div class="container">
+        <div class="visa-panel">
+          <div class="visa-copy">
+            <h2>Asesoría para tu trámite de visa sin enredos</h2>
+            <p>
+              Sabemos que iniciar un trámite de visa genera dudas. En puerta7viajes te atendemos personalmente para explicar cada paso en lenguaje claro, sin prisas y con seguimiento cercano.
+            </p>
+            <ul class="check-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span>Explicación clara de requisitos y etapas del proceso desde la primera charla.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span>Acompañamiento cercano para resolver preguntas puntuales sobre tu caso.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span>Atención presencial en sucursal o por teléfono en nuestros horarios de servicio.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="visa-ticket">
+            <div>
+              <span class="visa-ticket-title">Asesoría / trámite de visa</span>
+              <div class="visa-price tabular">$1,000</div>
+              <p>
+                Precio único definido para este servicio. Mientras los viajes se cotizan según el destino, tu asesoría de visa mantiene tarifa clara desde el primer día.
+              </p>
+            </div>
+            <a class="btn btn-primary tabular" href="tel:4442976387">Agendar asesoría · 444 297 6387</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="para-quien" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Viajamos contigo, vayas en familia, con amigos o por trabajo</h2>
+          <p>
+            Adaptamos la atención según quién viaja y el ritmo que necesita cada grupo.
+          </p>
+        </div>
+
+        <div class="audience-grid">
+          <article class="audience-item">
+            <h3>Familias</h3>
+            <p>
+              Opciones cómodas de vuelo, hospedaje y traslado pensadas para que adultos y niños disfruten el trayecto sin estrés ni improvisaciones.
+            </p>
+          </article>
+
+          <article class="audience-item">
+            <h3>Grupos de amigos</h3>
+            <p>
+              Coordinamos salidas nacionales, reservaciones juntas y traslados para que todo el grupo viaje organizado desde el primer día.
+            </p>
+          </article>
+
+          <article class="audience-item">
+            <h3>Empresas</h3>
+            <p>
+              Gestión directa y confiable de vuelos, estancias y traslados para traslados laborales, visitas a clientes o viajes de equipo.
+            </p>
+          </article>
+        </div>
+
+        <div class="gallery-strip" aria-label="Espacio reservado para galería local">
+          <div class="gallery-box">
+            <div class="media-placeholder media-placeholder--light">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <circle cx="8.5" cy="9.5" r="1.5"/>
+                <path d="M21 16l-5-5-4 4-2-2-7 7"/>
+              </svg>
+              <span class="media-placeholder-title">Recuadro de imagen local 1: Atención en puerta7viajes</span>
+              <span class="media-placeholder-note">Espacio listo para fotografía propia del negocio</span>
+            </div>
+          </div>
+          <div class="gallery-box">
+            <div class="media-placeholder media-placeholder--light">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <circle cx="8.5" cy="9.5" r="1.5"/>
+                <path d="M21 16l-5-5-4 4-2-2-7 7"/>
+              </svg>
+              <span class="media-placeholder-title">Recuadro de imagen local 2: Destinos recomendados</span>
+              <span class="media-placeholder-note">Espacio listo para fotografía propia del negocio</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2>Dudas frecuentes antes de cotizar</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>¿Por qué los viajes, vuelos y hospedajes no tienen un precio fijo publicado?</summary>
+            <p>
+              Porque las tarifas cambian según la ciudad de salida, el destino, las fechas y el número de viajeros. Preferimos escuchar lo que buscas y darte una cotización personalizada y real para tu fecha.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cuál es el costo de la asesoría para trámite de visa?</summary>
+            <p>
+              La asesoría con el trámite de visa tiene un costo fijo de $1,000. Llámanos o visítanos para orientarte paso a paso.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo puedo pedir una cotización o agendar cita?</summary>
+            <p>
+              Puedes llamarnos directamente al 444 297 6387 o acudir a nuestras oficinas en Avenida Corregidora Norte 1047, Col. Constituyentes del Parque, C.P. 76147.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section section--alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Visítanos o llámanos para empezar a planear</h2>
+          <p>
+            Te atendemos de forma directa en nuestra oficina o por teléfono durante toda la semana.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="contact-row">
+              <div class="icon-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </div>
+              <div>
+                <span class="contact-label">Teléfono</span>
+                <div class="contact-value tabular">
+                  <a href="tel:4442976387">444 297 6387</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div class="icon-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <span class="contact-label">Dirección</span>
+                <address class="contact-value" style="font-style: normal;">
+                  Avenida Corregidora Norte 1047, Col. Constituyentes del Parque, C.P. 76147
+                </address>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div class="icon-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <div>
+                <span class="contact-label">Horarios de atención</span>
+                <ul class="hours-list tabular">
+                  <li><strong>Lunes a viernes:</strong> 10:00 a 18:00</li>
+                  <li><strong>Sábado y domingo:</strong> 11:00 a 15:00</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="contact-actions">
+              <a class="btn btn-primary tabular" href="tel:4442976387">Llamar ahora · 444 297 6387</a>
+              <a class="btn btn-outline" href="#servicios">Volver a servicios</a>
+            </div>
+          </div>
+
+          <aside class="location-panel" aria-label="Imagen de ubicación de puerta7viajes">
+            <div class="media-placeholder">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span class="media-placeholder-title">Recuadro para fotografía de oficina o mapa local</span>
+              <span class="media-placeholder-note">Avenida Corregidora Norte 1047, Col. Constituyentes del Parque, C.P. 76147</span>
+            </div>
+            <div class="media-caption">
+              <span>Abierto todos los días</span>
+              <span class="media-tag">Atención presencial</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">puerta7viajes</span>
+      <span>Av. Corregidora Norte 1047, Col. Constituyentes del Parque, C.P. 76147 · Tel. <span class="tabular">444 297 6387</span></span>
+      <span class="tabular">Lun–Vie 10:00–18:00 · Sáb–Dom 11:00–15:00</span>
+    </div>
+  </footer>
+</body>
+</html>

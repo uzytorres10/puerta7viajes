@@ -258,6 +258,7 @@
       padding: 0.62rem 1rem;
       font-size: 0.9rem;
       white-space: nowrap;
+      min-height: 44px;
     }
 
     /* Portada: composición editorial + tablero Puerta 7 */
@@ -814,6 +815,32 @@
       font-size: 1.05rem;
     }
 
+    /* Hamburguesa */
+    .nav-toggle-input {
+      display: none;
+    }
+
+    .nav-toggle-btn {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 44px;
+      height: 44px;
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+    }
+
+    .nav-toggle-btn span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background-color: var(--color-primary);
+      border-radius: 2px;
+      transition: transform 200ms ease, opacity 200ms ease;
+    }
+
     /* Responsivo */
     @media (max-width: 960px) {
       .hero-split,
@@ -846,8 +873,59 @@
         right: -11px;
       }
 
+      .header-inner {
+        position: relative;
+      }
+
+      .nav-toggle-btn {
+        display: flex;
+      }
+
       .nav-list {
         display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background-color: var(--color-surface);
+        border-bottom: 1px solid var(--color-border);
+        padding: 0.5rem 1rem 0.75rem;
+        gap: 0;
+        box-shadow: 0 6px 16px var(--color-shadow-soft);
+        z-index: 49;
+      }
+
+      .nav-list li {
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .nav-list li:last-child {
+        border-bottom: none;
+      }
+
+      .nav-list a {
+        display: block;
+        padding: 0.9rem 0;
+        font-size: 1rem;
+        color: var(--color-text);
+      }
+
+      .nav-toggle-input:checked ~ .nav-list {
+        display: flex;
+      }
+
+      .nav-toggle-input:checked + .nav-toggle-btn span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+
+      .nav-toggle-input:checked + .nav-toggle-btn span:nth-child(2) {
+        opacity: 0;
+        transform: scaleX(0);
+      }
+
+      .nav-toggle-input:checked + .nav-toggle-btn span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
       }
     }
 
@@ -927,6 +1005,12 @@
       </a>
 
       <nav class="nav" aria-label="Navegación principal">
+        <input type="checkbox" id="nav-toggle" class="nav-toggle-input" aria-hidden="true">
+        <label for="nav-toggle" class="nav-toggle-btn" aria-label="Abrir menú de navegación">
+          <span></span>
+          <span></span>
+          <span></span>
+        </label>
         <ul class="nav-list">
           <li><a href="#servicios">Servicios</a></li>
           <li><a href="#visa">Trámite de visa</a></li>

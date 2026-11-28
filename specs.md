@@ -91,7 +91,7 @@ Especificaciones del parcial. Cada sección describe qué debe cumplir el sitio 
 - Archivos `sitemap.xml` y `robots.txt` presentes en la raíz del proyecto y accesibles por URL.
 
 **Listo cuando:**
-- El `<title>` tiene entre 50 y 65 caracteres e incluye "puerta7viajes", al menos uno de los servicios y "San Luis Potosí" o la ciudad correspondiente.
+- El `<title>` tiene entre 50 y 65 caracteres e incluye "puerta7viajes", al menos uno de los servicios y "Querétaro".
 - La `<meta name="description">` tiene entre 140 y 160 caracteres.
 - `<html lang="es">` está presente.
 - Cada `<img>` del documento tiene un atributo `alt` no vacío que describe su contenido; los placeholders tienen un `alt` que describe la imagen esperada.

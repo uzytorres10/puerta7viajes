@@ -7,6 +7,7 @@ Este archivo contiene el contexto del negocio y las reglas técnicas y de Git qu
 ## 1. Contexto del negocio
 
 - **Nombre del negocio:** puerta7viajes
+- **Ciudad:** Querétaro
 - **Qué vende (servicios):**
   - Viajes nacionales
   - Compra de vuelos y hospedajes
@@ -32,7 +33,8 @@ Este archivo contiene el contexto del negocio y las reglas técnicas y de Git qu
   - Fondo: `#F8FAFC`
   - Texto principal: `#0F172A`
 - **Logo e imágenes:**
-  - El negocio ya cuenta con logo e imágenes propias (archivos locales `[PENDIENTE]` de integrar en la carpeta del proyecto).
+  - El negocio ya cuenta con logo e imágenes propias. Integrados en `img/`: `logo.png`, `hero-puerta7.jpg`, `destino-vertical.jpg` y `destinos-nacionales.jpg`.
+  - Siguen `[PENDIENTE]` (sin foto propia todavía): la foto de "Asesoría presencial" y la de "fachada o mapa local"; esos dos espacios se quedan como `placeholder` hasta tener una foto real.
   - **Regla de imágenes:** Nunca usar imágenes externas de internet. Mientras no estén integrados los archivos locales o si falta alguna foto, usar un recuadro visual (`placeholder`) con texto descriptivo.
 - **Tono de los textos:**
   - **Cercano y confiable:** comunicación amable, clara, accesible y profesional que transmita seguridad al planear viajes o realizar trámites.
